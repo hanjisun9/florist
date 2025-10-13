@@ -1,7 +1,14 @@
 import 'package:florist/acessoriesPage.dart';
 import 'package:florist/aislePage.dart';
+import 'package:florist/birthday.dart';
 import 'package:florist/buketPage.dart';
+import 'package:florist/dress.dart';
+import 'package:florist/engagement.dart';
+import 'package:florist/frame.dart';
+import 'package:florist/shirt.dart';
+import 'package:florist/souvenir.dart';
 import 'package:florist/tablePage.dart';
+import 'package:florist/wedding.dart';
 import 'package:flutter/material.dart';
 
 class Catalogg extends StatefulWidget {
@@ -12,16 +19,30 @@ class Catalogg extends StatefulWidget {
 }
 
 class _CatalogState extends State<Catalogg> {
-  final List<Map<String, dynamic>> item = [
-    {'image': 'assets/images/buket.png', 'title': 'Bouquet'},
-    {'image': 'assets/images/table.jpg', 'title': 'Table'},
-    {'image': 'assets/images/aisle.jpg', 'title': 'Aisle'},
-    {'image': 'assets/images/accesories.jpg', 'title': 'Accessories'},
-  ];
+  // === DATA KATEGORI DAN ITEM ===
+  final Map<String, List<Map<String, dynamic>>> categories = {
+    'Wedding': [
+      {'image': 'assets/images/buket.png', 'title': 'Bouquet'},
+      {'image': 'assets/images/table.jpg', 'title': 'Table'},
+      {'image': 'assets/images/aisle.jpg', 'title': 'Aisle'},
+      {'image': 'assets/images/accesories.jpg', 'title': 'Accessories'},
+    ],
+    'Decor': [
+      {'image': 'assets/images/wedding.jpeg', 'title': 'Wedding'},
+      {'image': 'assets/images/birthday.jpeg', 'title': 'Birthday'},
+      {'image': 'assets/images/engagement.jpeg', 'title': 'Engagement'},
+    ],
+    'Gift': [
+      {'image': 'assets/images/souvenir.jpeg', 'title': 'Souvenir'},
+      {'image': 'assets/images/dress.jpeg', 'title': 'Dress'},
+      {'image': 'assets/images/frame.jpeg', 'title': 'Frame'},
+      {'image': 'assets/images/shirt.jpeg', 'title': 'Shirt'},
+    ],
+  };
 
+  // === NAVIGASI KE HALAMAN SESUAI TITLE ===
   void _navigateToPage(String title) {
     Widget page;
-
     switch (title) {
       case 'Bouquet':
         page = const Buketpage();
@@ -35,13 +56,75 @@ class _CatalogState extends State<Catalogg> {
       case 'Accessories':
         page = const Accessoriespage();
         break;
+      case 'Wedding':
+        page = const Weddingpage();
+        break;
+      case 'Birthday':
+        page = const Birthdaypage();
+        break;
+      case 'Engagement':
+        page = const Engagementpage();
+        break;
+      case 'Souvenir':
+        page = const Souvenirpage();
+        break;
+      case 'Dress':
+        page = const Dresspage();
+        break;
+      case 'Frame':
+        page = const Framepage();
+        break;
+      case 'Shirt':
+        page = const Shirtpage();
+        break;
       default:
-        page = const Scaffold(body: Center(child: Text("Page not found")));
+        page = Scaffold(body: Center(child: Text("$title page not found")));
     }
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => page),
+    Navigator.push(context, MaterialPageRoute(builder: (context) => page));
+  }
+
+  // === WIDGET ITEM KATALOG ===
+  Widget _buildCatalogItem(Map<String, dynamic> item) {
+    return GestureDetector(
+      onTap: () => _navigateToPage(item['title']),
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 6,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                item['image'],
+                width: 80,
+                height: 80,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Text(
+              item['title'],
+              style: const TextStyle(
+                fontFamily: "Rubik",
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -50,62 +133,47 @@ class _CatalogState extends State<Catalogg> {
     return Scaffold(
       backgroundColor: const Color(0xFFFBFBFB),
       appBar: AppBar(
+        backgroundColor: const Color(0xFFF7EFFF),
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          onPressed: () => Navigator.pop(context),
+        ),
         title: const Text(
           "Catalog",
           style: TextStyle(
             fontFamily: "Rubik",
             fontSize: 24,
             fontWeight: FontWeight.w700,
-            letterSpacing: 2,
+            color: Colors.black,
           ),
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: ListView.builder(
-          itemCount: item.length,
-          itemBuilder: (context, index) {
-            return GestureDetector(
-              onTap: () => _navigateToPage(item[index]['title']),
-              child: Container(
-                margin: const EdgeInsets.symmetric(vertical: 8),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 4,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
+        child: ListView(
+          children: categories.entries.map((entry) {
+            final categoryName = entry.key;
+            final items = entry.value;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 12),
+                Text(
+                  categoryName,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: "Rubik",
+                    color: Color(0xFFA888B5),
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
-                        item[index]['image'],
-                        width: 80,
-                        height: 80,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Text(
-                      item[index]['title'],
-                      style: const TextStyle(
-                        fontFamily: "Rubik",
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+                const SizedBox(height: 8),
+                ...items.map((item) => _buildCatalogItem(item)).toList(),
+              ],
             );
-          },
+          }).toList(),
         ),
       ),
     );

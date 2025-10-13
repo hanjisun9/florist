@@ -1,3 +1,4 @@
+import 'package:florist/cartPage.dart';
 import 'package:flutter/material.dart';
 
 class Catalogdetail extends StatefulWidget {
@@ -58,10 +59,7 @@ class _CatalogDetailState extends State<Catalogdetail> {
                       },
                       itemBuilder: (context, index) {
                         // kalau mau beda2 gambar bisa taruh list di sini
-                        return Image.asset(
-                          widget.image,
-                          fit: BoxFit.cover,
-                        );
+                        return Image.asset(widget.image, fit: BoxFit.cover);
                       },
                     ),
                   ),
@@ -183,8 +181,11 @@ class _CatalogDetailState extends State<Catalogdetail> {
                               Icon(Icons.star, color: Colors.amber, size: 20),
                               Icon(Icons.star, color: Colors.amber, size: 20),
                               Icon(Icons.star, color: Colors.amber, size: 20),
-                              Icon(Icons.star_border,
-                                  color: Colors.amber, size: 20),
+                              Icon(
+                                Icons.star_border,
+                                color: Colors.amber,
+                                size: 20,
+                              ),
                             ],
                           ),
                         ],
@@ -227,8 +228,7 @@ class _CatalogDetailState extends State<Catalogdetail> {
                               width: 40,
                               height: 36,
                               alignment: Alignment.center,
-                              margin:
-                                  const EdgeInsets.symmetric(horizontal: 4),
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(8),
@@ -280,7 +280,21 @@ class _CatalogDetailState extends State<Catalogdetail> {
                       width: 205,
                       height: 60,
                       child: ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CartPage(
+                                newItem: {
+                                  'name': widget.name,
+                                  'price': widget.price,
+                                  'quantity': quantity,
+                                  'image': widget.image,
+                                },
+                              ),
+                            ),
+                          );
+                        },
                         icon: const Icon(
                           Icons.shopping_cart_outlined,
                           color: Colors.white,

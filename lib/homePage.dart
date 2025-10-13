@@ -3,6 +3,8 @@ import 'package:florist/aislePage.dart';
 import 'package:florist/buketPage.dart';
 import 'package:florist/catalogG.dart';
 import 'package:florist/catalogDetail.dart';
+import 'package:florist/decorPage.dart';
+import 'package:florist/giftPage.dart';
 import 'package:florist/tablePage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -553,10 +555,10 @@ class _HomePageState extends State<Homepage> {
                   ),
 
                   // TAB DECOR
-                  const Center(child: Text("Halaman Decor")),
+                  const Decorpage(),
 
                   // TAB GIFT
-                  const Center(child: Text("Halaman Gift")),
+                  const Giftpage()
                 ],
               ),
             ),
