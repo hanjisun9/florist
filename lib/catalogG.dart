@@ -19,7 +19,6 @@ class Catalogg extends StatefulWidget {
 }
 
 class _CatalogState extends State<Catalogg> {
-  // === DATA KATEGORI DAN ITEM ===
   final Map<String, List<Map<String, dynamic>>> categories = {
     'Wedding': [
       {'image': 'assets/images/buket.png', 'title': 'Bouquet'},
@@ -40,7 +39,6 @@ class _CatalogState extends State<Catalogg> {
     ],
   };
 
-  // === NAVIGASI KE HALAMAN SESUAI TITLE ===
   void _navigateToPage(String title) {
     Widget page;
     switch (title) {
@@ -84,7 +82,6 @@ class _CatalogState extends State<Catalogg> {
     Navigator.push(context, MaterialPageRoute(builder: (context) => page));
   }
 
-  // === WIDGET ITEM KATALOG ===
   Widget _buildCatalogItem(Map<String, dynamic> item) {
     return GestureDetector(
       onTap: () => _navigateToPage(item['title']),
@@ -119,7 +116,7 @@ class _CatalogState extends State<Catalogg> {
               style: const TextStyle(
                 fontFamily: "Rubik",
                 fontSize: 18,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w600,  
               ),
             ),
           ],
@@ -137,8 +134,12 @@ class _CatalogState extends State<Catalogg> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Navigator.pop(context);
+
+          },
         ),
+
         title: const Text(
           "Catalog",
           style: TextStyle(
@@ -152,9 +153,9 @@ class _CatalogState extends State<Catalogg> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: ListView(
-          children: categories.entries.map((entry) {
-            final categoryName = entry.key;
-            final items = entry.value;
+          children: categories.entries.map((entry) { //mengubah setiap kategori menjadi widget tampilan
+            final categoryName = entry.key; //ambil nama kategorinya
+            final items = entry.value; //ambil daftar item yang ada di kategori tsb
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -23,7 +23,7 @@ class _BuketPageState extends State<Buketpage> {
     return Scaffold(
       backgroundColor: const Color(0xFFFBFBFB),
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(70),
+        preferredSize: const Size.fromHeight(70), //mengatur tinggi appbar dengan custom
         child: AppBar(
           backgroundColor: const Color(0xFFFBFBFB),
           elevation: 0,
@@ -62,7 +62,6 @@ class _BuketPageState extends State<Buketpage> {
         ),
       ),
 
-      // === BODY ===
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Column(
@@ -85,16 +84,16 @@ class _BuketPageState extends State<Buketpage> {
             ),
             const SizedBox(height: 16),
 
-            // Gunakan Expanded agar Grid scrollable dan tidak overflow
+            // Expanded agar Grid scrollable dan tidak overflow
             Expanded(
               child: GridView.builder(
-                padding: EdgeInsets.zero,
+                padding: EdgeInsets.zero, //hilangin jarak luar grid
                 itemCount: flowers.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 20,
                   crossAxisSpacing: 20,
-                  childAspectRatio: 175 / 180, // biar proporsinya pas
+                  childAspectRatio: 175 / 180,
                 ),
                 itemBuilder: (context, index) {
                   final item = flowers[index];

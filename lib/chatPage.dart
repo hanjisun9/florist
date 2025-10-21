@@ -8,12 +8,13 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> {
-  final TextEditingController _controller = TextEditingController();
+  final TextEditingController _controller = TextEditingController(); //ngambil dan ngatur teks dari TextField
 
   final List<Map<String, dynamic>> messages = [
-    {'isMe': false, 'text': 'Hello! How can I assist you today?'},
+    {'isMe': false, //pesan dari lawan bicara
+      'text': 'Hello! How can I assist you today?'},
     {
-      'isMe': true,
+      'isMe': true, //pesan dari kanan
       'text': 'Hi, I’d like to order a frame for my friend’s birthday.',
     },
     {
@@ -26,7 +27,8 @@ class _ChatPageState extends State<ChatPage> {
   ];
 
   void _sendMessage() {
-    if (_controller.text.trim().isEmpty) return;
+    if (_controller.text.trim().isEmpty) return; //trim utk ngapus spasi di awal dan akhir teks
+    //isEmpty mengecek teks itu kosong pa ga
 
     setState(() {
       messages.add({'isMe': true, 'text': _controller.text.trim()});
@@ -65,25 +67,25 @@ class _ChatPageState extends State<ChatPage> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
+            child: ListView.builder(  
               padding: const EdgeInsets.all(16),
-              itemCount: messages.length,
-              itemBuilder: (context, index) {
+              itemCount: messages.length, //jumlah pesan yang akan ditampilkan
+              itemBuilder: (context, index) { //menampilkan pesan satu per satu
                 final msg = messages[index];
                 final isMe = msg['isMe'];
 
                 return Align(
                   alignment: isMe
-                      ? Alignment.centerRight
+                      ? Alignment.centerRight 
                       : Alignment.centerLeft,
-                  child: Container(
+                  child: Container( //berbentuk bubble
                     margin: const EdgeInsets.symmetric(vertical: 6),
                     padding: const EdgeInsets.symmetric(
                       vertical: 10,
                       horizontal: 14,
                     ),
                     constraints: BoxConstraints(
-                      maxWidth: MediaQuery.of(context).size.width * 0.7,
+                      maxWidth: MediaQuery.of(context).size.width * 0.7, //lebar bubble chat maks 70%
                     ),
                     decoration: BoxDecoration(
                       color: isMe

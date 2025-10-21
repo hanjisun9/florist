@@ -103,19 +103,20 @@ class _HomePageState extends State<Homepage> {
                     ),
                   ),
                   IconButton(
-  onPressed: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const ProfilePage()),
-    );
-  },
-  icon: const Icon(
-    Icons.person_outline,
-    color: Colors.black,
-    size: 28,
-  ),
-),
-
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProfilePage(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.person_outline,
+                      color: Colors.black,
+                      size: 28,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -157,12 +158,12 @@ class _HomePageState extends State<Homepage> {
                       children: [
                         // Need Help Box
                         Padding(
-                          padding: const EdgeInsets.all(16.0),
+                          padding: const EdgeInsets.all(16),
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFA888B5), // warna ungu
+                              color: const Color(0xFFA888B5),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
@@ -196,9 +197,7 @@ class _HomePageState extends State<Homepage> {
 
                                 // Icon kalender di kanan
                                 Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: 15,
-                                  ), // geser ke bawah
+                                  padding: const EdgeInsets.only(top: 15),
                                   child: Icon(
                                     Icons.calendar_month_outlined,
                                     color: Colors.white,
@@ -210,7 +209,6 @@ class _HomePageState extends State<Homepage> {
                           ),
                         ),
 
-                        // Grid Kategori
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: SizedBox(
@@ -222,7 +220,6 @@ class _HomePageState extends State<Homepage> {
                               physics: const NeverScrollableScrollPhysics(),
                               childAspectRatio: 0.8,
                               children: [
-                                // ==== ALL ====
                                 GestureDetector(
                                   onTap: () {
                                     Navigator.push(
@@ -429,7 +426,8 @@ class _HomePageState extends State<Homepage> {
                                 height: 237,
                                 child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
-                                  itemCount: products.length,
+                                  itemCount: products
+                                      .length, //jumlah item diambil dari berapa jumlah product
                                   itemBuilder: (context, index) {
                                     final product = products[index];
                                     return GestureDetector(
@@ -565,7 +563,7 @@ class _HomePageState extends State<Homepage> {
                   const Decorpage(),
 
                   // TAB GIFT
-                  const Giftpage()
+                  const Giftpage(),
                 ],
               ),
             ),

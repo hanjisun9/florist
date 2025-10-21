@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CartPage extends StatefulWidget {
-  final Map<String, dynamic>? newItem; // ⬅️ buat nerima produk baru
+  final Map<String, dynamic>? newItem;
   const CartPage({super.key, this.newItem});
 
   @override
@@ -9,34 +9,16 @@ class CartPage extends StatefulWidget {
 }
 
 class _CartPageState extends State<CartPage> {
-  List<Map<String, dynamic>> cartItems = [
-    {
-      'name': 'Hoodie Couple',
-      'price': 285,
-      'quantity': 1,
-      'image': 'assets/images/hoodiecouple.jpeg',
-    },
-    {
-      'name': 'Valentine',
-      'price': 160,
-      'quantity': 1,
-      'image': 'assets/images/valentine.jpeg',
-    },
-    {
-      'name': 'Shirt Women',
-      'price': 85,
-      'quantity': 1,
-      'image': 'assets/images/women.jpeg',
-    },
-  ];
+  List<Map<String, dynamic>> cartItems = [];
 
   @override
   void initState() {
     super.initState();
 
-    // ⬅️ kalau ada produk baru, tambahkan ke cart
     if (widget.newItem != null) {
-      bool exists = cartItems.any((item) => item['name'] == widget.newItem!['name']);
+      bool exists = cartItems.any(
+        (item) => item['name'] == widget.newItem!['name'],
+      );
       if (!exists) {
         cartItems.add(widget.newItem!);
       }
@@ -45,9 +27,10 @@ class _CartPageState extends State<CartPage> {
 
   @override
   Widget build(BuildContext context) {
-    double orderAmount = 0;
+    double orderAmount = 0; //nyimpen total harga barang
     for (var item in cartItems) {
-      orderAmount += item['price'] * item['quantity'];
+      orderAmount +=
+          item['price'] * item['quantity']; // total harga dari semua barang
     }
 
     const double tax = 10.0;
@@ -73,7 +56,7 @@ class _CartPageState extends State<CartPage> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
           children: [
-            // === LIST PRODUK ===
+            // list produk
             Expanded(
               child: ListView.builder(
                 itemCount: cartItems.length,
@@ -136,8 +119,9 @@ class _CartPageState extends State<CartPage> {
                               ),
                             ),
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
                               child: Text(
                                 item['quantity'].toString().padLeft(2, '0'),
                                 style: const TextStyle(
@@ -175,26 +159,35 @@ class _CartPageState extends State<CartPage> {
               ),
             ),
 
-            // === RINCIAN TOTAL ===
+            // total
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text("Order Amount",
-                    style: TextStyle(fontSize: 16, color: Colors.black54)),
-                Text("\$${orderAmount.toStringAsFixed(2)}",
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.w600)),
+                const Text(
+                  "Order Amount",
+                  style: TextStyle(fontSize: 16, color: Colors.black54),
+                ),
+                Text(
+                  "\$${orderAmount.toStringAsFixed(2)}",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: const [
-                Text("Tax",
-                    style: TextStyle(fontSize: 16, color: Colors.black54)),
-                Text("\$10.00",
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                Text(
+                  "Tax",
+                  style: TextStyle(fontSize: 16, color: Colors.black54),
+                ),
+                Text(
+                  "\$10.00",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
               ],
             ),
             const SizedBox(height: 10),

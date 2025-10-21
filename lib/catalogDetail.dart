@@ -18,16 +18,16 @@ class Catalogdetail extends StatefulWidget {
 }
 
 class _CatalogDetailState extends State<Catalogdetail> {
-  int quantity = 1;
-  int currentIndex = 0;
-  final int totalIndicator = 4;
+  int quantity = 1; //jumlah produk yang dibeli (bisa naik turun)
+  int currentIndex = 0; //index halaman gambar yang keluar
+  final int totalIndicator = 4; // titik aktif di bawah gambar 
 
-  final PageController _pageController = PageController();
+  final PageController _pageController = PageController(); 
 
   @override
   void dispose() {
-    _pageController.dispose();
-    super.dispose();
+    _pageController.dispose(); //untuk mengatur slide gambar
+    super.dispose(); //untuk membersihkan hal yang tidak ditangani sendiri
   }
 
   @override
@@ -58,7 +58,6 @@ class _CatalogDetailState extends State<Catalogdetail> {
                         });
                       },
                       itemBuilder: (context, index) {
-                        // kalau mau beda2 gambar bisa taruh list di sini
                         return Image.asset(widget.image, fit: BoxFit.cover);
                       },
                     ),
@@ -73,10 +72,10 @@ class _CatalogDetailState extends State<Catalogdetail> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(totalIndicator, (index) {
-                      return AnimatedContainer(
+                      return AnimatedContainer( //animasi halus saat berpinda halaman
                         duration: const Duration(milliseconds: 300),
                         margin: const EdgeInsets.symmetric(horizontal: 4),
-                        width: currentIndex == index ? 40 : 20,
+                        width: currentIndex == index ? 40 : 20, //halaman yang sedang ditampilkan akan lebih panjang daripada yang lain
                         height: 4,
                         decoration: BoxDecoration(
                           color: index == currentIndex
@@ -108,7 +107,6 @@ class _CatalogDetailState extends State<Catalogdetail> {
               ],
             ),
 
-            // === DETAIL PRODUK ===
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Column(
@@ -137,7 +135,6 @@ class _CatalogDetailState extends State<Catalogdetail> {
                   ),
                   const SizedBox(height: 12),
 
-                  // availability + rating
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -219,8 +216,8 @@ class _CatalogDetailState extends State<Catalogdetail> {
                             IconButton(
                               icon: const Icon(Icons.remove, size: 13),
                               onPressed: () {
-                                if (quantity > 1) {
-                                  setState(() => quantity--);
+                                if (quantity > 1) { //supaya jumlah gabisa kurang dari 1
+                                  setState(() => quantity--); //kurangi jumlah quantity
                                 }
                               },
                             ),
