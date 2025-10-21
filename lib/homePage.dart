@@ -5,6 +5,7 @@ import 'package:florist/catalogG.dart';
 import 'package:florist/catalogDetail.dart';
 import 'package:florist/decorPage.dart';
 import 'package:florist/giftPage.dart';
+import 'package:florist/profile.dart';
 import 'package:florist/tablePage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -102,13 +103,19 @@ class _HomePageState extends State<Homepage> {
                     ),
                   ),
                   IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.person_outline,
-                      color: Colors.black,
-                      size: 28,
-                    ),
-                  ),
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const ProfilePage()),
+    );
+  },
+  icon: const Icon(
+    Icons.person_outline,
+    color: Colors.black,
+    size: 28,
+  ),
+),
+
                 ],
               ),
             ),
